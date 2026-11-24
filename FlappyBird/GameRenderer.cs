@@ -86,6 +86,11 @@ namespace FlappyBird
                 DrawText(g, "Yeni rekor!", _infoFont, Brushes.Gold, 310);
             }
 
+            if (game.HighScoreSaveFailed)
+            {
+                DrawText(g, "(Rekor dosyaya kaydedilemedi)", _infoFont, Brushes.LightPink, 335);
+            }
+
             DrawText(g, "Yeniden başlamak için R / F2", _infoFont, Brushes.White, 370);
         }
 
