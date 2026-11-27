@@ -57,5 +57,5 @@ nesne tabanlı bir sınıf yapısıyla geliştirilmiş Flappy Bird benzeri bir m
 - Rekor dosyası uygulamanın çalıştığı klasöre (`bin/...`) yazılır.
 
 ## Geliştiren
-- Ad Soyad: ...
-- Öğrenci No: ...
+- Ad Soyad: Muhammet Yasir Çelik
+- Öğrenci No: 250542010
