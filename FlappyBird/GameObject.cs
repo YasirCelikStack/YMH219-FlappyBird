@@ -1,8 +1,8 @@
 namespace FlappyBird
 {
     /// <summary>
-    /// Oyundaki tüm nesnelerin (kuş, borular) ortak atası.
-    /// Her nesnenin bir konumu ve boyutu vardır; her karede güncellenir ve çizilir.
+    /// Oyundaki tüm nesnelerin (kuş, borular, parçacıklar) ortak atası.
+    /// Her nesnenin bir konumu ve boyutu vardır; her adımda güncellenir ve çizilir.
     /// </summary>
     public abstract class GameObject
     {
@@ -11,10 +11,15 @@ namespace FlappyBird
         public float Width { get; protected set; }
         public float Height { get; protected set; }
 
-        public RectangleF Bounds => new RectangleF(X, Y, Width, Height);
+        public RectangleF Bounds => new(X, Y, Width, Height);
 
-        /// <summary>Her zamanlayıcı adımında (karede) nesnenin konumunu günceller.</summary>
-        public abstract void Update();
+        /// <summary>
+        /// Nesnenin durumunu ilerletir.
+        /// <paramref name="dt"/>: son güncellemeden bu yana geçen süre (saniye).
+        /// Hızlar "piksel/saniye" cinsinden tutulur ve konum = hız × dt ile hesaplanır;
+        /// böylece oyun hızlı ya da yavaş her bilgisayarda aynı hızda akar (delta time).
+        /// </summary>
+        public abstract void Update(float dt);
 
         /// <summary>Nesneyi verilen Graphics üzerine çizer.</summary>
         public abstract void Draw(Graphics g);
